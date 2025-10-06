@@ -19,7 +19,7 @@ func GetHandler(res http.ResponseWriter, req *http.Request) {
 	}
 
 	//Чтение данных из index.html
-	data, err := os.ReadFile(`C:\Users\viach\Dev\go1fl-sprint6-final-tpl\index.html`)
+	data, err := os.ReadFile("index.html")
 	if err != nil {
 		http.Error(res, "file not found", http.StatusInternalServerError)
 		return
@@ -95,7 +95,7 @@ func UploadHandler(res http.ResponseWriter, req *http.Request) {
 	}
 
 	//Возврат данных из сервера
-	res.Header().Set("Content-type", "text/plain; charset=utf-8")
+	res.Header().Set("Content-type", "text/html; charset=utf-8")
 	res.Write([]byte(convertedData))
 
 }
